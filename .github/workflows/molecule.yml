@@ -1,0 +1,71 @@
+name: Molecule Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  molecule:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        role:
+          - ansible-auth-key
+          - ansible-common
+          - ansible-hosts
+          - ansible-mongodb
+          - ansible-mongodb-local-replica-set
+          - ansible-mongodb-storage-move
+          - ansible-nodejs
+          - ansible-npm
+          - ansible-nvm
+          - ansible-openssh
+          - ansible-openvpn
+          - ansible-oracle-client
+          - ansible-pm2
+          - ansible-proxy-setup
+          - ansible-python-install
+          - ansible-restart
+          - ansible-ssl-certs
+          - ansible-storage-init
+          - ansible-update
+          - ansible-virsh
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install molecule molecule-docker ansible-lint pytest
+
+      - name: Run Molecule tests
+        run: |
+          cd collections/ansible_collections/isaackehle/${{ matrix.role }}
+          molecule test
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install ansible-lint
+        run: pip install ansible-lint
+
+      - name: Lint all roles
+        run: |
+          find collections/ansible_collections/isaackehle -name "*.yml" -path "*/tasks/*" | head -20 | xargs -I {} ansible-lint {}

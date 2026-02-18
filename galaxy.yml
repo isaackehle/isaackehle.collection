@@ -1,0 +1,23 @@
+namespace: isaackehle
+name: collection
+version: 1.0.0
+readme: README.md
+authors:
+  - Isaac Kehle <ikehle@pm.me>
+description: Ansible collection for system administration, development environment setup, and infrastructure automation
+license:
+  - MIT
+license_file: ''
+tags:
+  - automation
+  - devops
+  - infrastructure
+  - mongodb
+  - nodejs
+  - vpn
+  - ssh
+dependencies: {}
+repository: https://github.com/isaackehle/ansible-collection
+documentation: https://github.com/isaackehle/ansible-collection
+homepage: https://galaxy.ansible.com/ui/namespaces/isaackehle/
+issues: https://github.com/isaackehle/ansible-collection/issues
